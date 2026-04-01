@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Claude Code 源码分析</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="description" content="Claude Code 源码深度分析文档" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  
+  <!-- Theme -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  
+  <!-- Prism Syntax Highlighting -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+  
+  <!-- Custom Styles -->
+  <style>
+    :root {
+      --theme-color: #d44242;
+      --theme-color-dark: #b33a3a;
+    }
+    
+    .sidebar-nav > ul > li > p {
+      font-weight: 600;
+      font-size: 1.1em;
+    }
+    
+    .markdown-section code {
+      background-color: rgba(212, 66, 66, 0.1);
+      border-radius: 3px;
+      padding: 2px 6px;
+    }
+    
+    .markdown-section pre > code {
+      background-color: transparent;
+      padding: 0;
+    }
+    
+    .docsify-tabs__tab {
+      font-weight: 500;
+    }
+    
+    .docsify-tabs--classic > .docsify-tabs__tab.active {
+      border-bottom-color: var(--theme-color);
+    }
+    
+    .pagination-item {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+    }
+    
+    .pagination-item .title {
+      font-weight: 500;
+    }
+    
+    .pagination-item a {
+      color: var(--theme-color);
+    }
+    
+    .app-name-link {
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">加载中...</div>
+  
+  <!-- Docsify Configuration -->
+  <script>
+    window.$docsify = {
+      name: 'Claude Code 源码分析',
+      repo: 'https://github.com/kuberwastaken/claude-code',
+      loadSidebar: '_sidebar.md',
+      loadNavbar: 'navbar.md',
+      coverpage: 'cover.md',
+      homepage: 'README.md',
+      
+      // Sub-heading level
+      subMaxLevel: 3,
+      
+      // Auto update title
+      auto2top: true,
+      
+      // Relative path
+      relativePath: false,
+      
+      // Top margin
+      topMargin: 60,
+      
+      // Search configuration (Chinese)
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        placeholder: '搜索',
+        noData: '没有找到结果',
+        depth: 6
+      },
+      
+      // Pagination
+      pagination: {
+        previousText: '上一章节',
+        nextText: '下一章节',
+        crossChapter: true,
+        crossChapterText: true,
+      },
+      
+      // Tabs plugin
+      tabs: {
+        persist: true,
+        sync: true,
+        theme: 'classic'
+      },
+      
+      // Plugins
+      plugins: [
+        function(hook, vm) {
+          hook.beforeEach(function(html) {
+            // Add last modified time
+            if (/githubusercontent\.com/.test(vm.route.file)) {
+              url = vm.route.file
+                .replace('raw.githubusercontent.com', 'github.com')
+                .replace('/master/', '/blob/master/')
+            }
+            return html;
+          });
+        }
+      ]
+    };
+  </script>
+  
+  <!-- Docsify Core -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  
+  <!-- Search Plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  
+  <!-- Pagination Plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
+  
+  <!-- Code Copy Plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-copy-code@3/dist/docsify-copy-code.min.js"></script>
+  
+  <!-- Tabs Plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-tabs@1/dist/docsify-tabs.min.js"></script>
+  
+  <!-- External Link Plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/external-script.min.js"></script>
+  
+  <!-- Prism Syntax Highlighting for TypeScript, Bash, JSON -->
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-typescript.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-jsx.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-tsx.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-yaml.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-diff.min.js"></script>
+</body>
+</html>
